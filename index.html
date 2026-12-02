@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kfz Technik Frank – Werkstatt App</title>
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-card: rgba(23, 30, 46, 0.88);
+      --bg-card-2: rgba(15, 21, 34, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-orange: #f97316;
+      --accent-orange-dark: #ea580c;
+      --accent-olive: #65a30d;
+      --accent-blue: #38bdf8;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(101, 163, 13, 0.12), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      background: #141b2d;
+      flex-shrink: 0;
+    }
+
+    .brand-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-olive));
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    main {
+      padding: 14px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--accent-orange);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      margin-top: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d1320;
+      color: var(--text-main);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent-orange);
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.secondary {
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    button.olive {
+      background: var(--accent-olive);
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    button.small {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .list-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+    }
+
+    .badge.olive {
+      background: rgba(101, 163, 13, 0.22);
+      color: #bef264;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(11, 15, 23, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-orange);
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 78px;
+      z-index: 60;
+      background: #172033;
+      border: 1px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .kv-print {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .kv-print table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .kv-print th, .kv-print td {
+      border-bottom: 1px solid #cbd5e1;
+      padding: 7px 6px;
+      text-align: left;
+    }
+
+    @media print {
+      header, .bottom-nav, .no-print, .toast {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      main {
+        max-width: 100%;
+        padding: 0;
+      }
+      .kv-print {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div id="headerLogoBox" class="brand-placeholder">KF</div>
+      <div>
+        <div id="headerWerkstattName" class="brand-title">Kfz Technik Frank</div>
+        <div class="brand-sub">Aufträge · Historie · Kostenvoranschläge</div>
+      </div>
+    </div>
+    <button class="small secondary no-print" onclick="switchTab('settings')">Werkstatt</button>
+  </header>
+
+  <main>
+    <!-- TAB 1: AUFTRÄGE & KOSTENVORANSCHLÄGE -->
+    <section id="tab-orders">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="kpi">
+          <div class="kpi-label">Offene Aufträge / KV</div>
+          <div id="kpiOpenOrders" class="kpi-val">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Fahrzeuge im System</div>
+          <div id="kpiVehicles" class="kpi-val">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Gelernte AW-Arbeiten</div>
+          <div id="kpiAwCount" class="kpi-val">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="orderFormHeading">Neuer Auftrag / Kostenvoranschlag</span>
+          <button class="small secondary" onclick="resetOrderForm()">Neu</button>
+        </div>
+
+        <input type="hidden" id="orderId" />
+
+        <label>Kunde & Fahrzeug auswählen</label>
+        <select id="orderVehicleSelect"></select>
+
+        <div class="grid-2">
+          <div>
+            <label>Status</label>
+            <select id="orderStatus">
+              <option value="Kostenvoranschlag">Kostenvoranschlag</option>
+              <option value="Angenommen">Angenommen</option>
+              <option value="In Arbeit">In Arbeit</option>
+              <option value="Fertig">Fertig</option>
+            </select>
+          </div>
+          <div>
+            <label>Kilometerstand bei Annahme</label>
+            <input type="number" id="orderKm" placeholder="z. B. 142500" />
+          </div>
+        </div>
+
+        <label>Kundenbeanstandung / Auftragstext</label>
+        <textarea id="orderNote" rows="2" placeholder="z. B. Bremsen vorne quietschen, Inspektion fällig..."></textarea>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+          <div class="card-title" style="font-size:14px;">Position hinzufügen (Ersatzteil oder AW)</div>
+
+          <div class="grid-2">
+            <div>
+              <label>Positionsart</label>
+              <select id="itemType" onchange="onItemTypeChange()">
+                <option value="aw">Arbeitszeit (AW)</option>
+                <option value="part">Ersatzteil</option>
+              </select>
+            </div>
+            <div>
+              <label id="itemQtyLabel">Anzahl AW</label>
+              <input type="number" step="0.5" id="itemQty" value="10" />
+            </div>
+          </div>
+
+          <label>Bezeichnung der Arbeit oder des Teils</label>
+          <input type="text" id="itemDesc" placeholder="z. B. Bremsbeläge vorne wechseln" oninput="renderAwSuggestions()" />
+          <div id="awSuggestions" class="suggestions"></div>
+
+          <div class="grid-2">
+            <div>
+              <label id="itemPriceLabel">Preis je AW (€ netto)</label>
+              <input type="number" step="0.01" id="itemUnitPrice" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="olive" style="width:100%;" onclick="addOrderItem()">+ Position hinzufügen</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="orderItemsList" style="margin-top:12px;"></div>
+
+        <div id="orderTotalsBox" class="list-item" style="margin-top:12px;">
+          <div>Netto: <strong id="sumNet">0,00 €</strong></div>
+          <div>MwSt. (19 %): <strong id="sumTax">0,00 €</strong></div>
+          <div style="font-size:16px; color:var(--accent-orange); margin-top:4px;">
+            Brutto gesamt: <strong id="sumGross">0,00 €</strong>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <button style="flex:1;" onclick="saveOrder()">Auftrag / KV speichern</button>
+          <button class="secondary" onclick="openKvPreview()">KV-Druckansicht</button>
+        </div>
+      </div>
+
+      <div id="kvPreviewCard" class="card hidden">
+        <div class="card-title no-print">
+          <span>Kostenvoranschlag (Druck / PDF)</span>
+          <div class="row">
+            <button class="small" onclick="window.print()">Drucken / PDF</button>
+            <button class="small secondary" onclick="closeKvPreview()">Schließen</button>
+          </div>
+        </div>
+        <div id="kvPreviewContent" class="kv-print"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Aktuelle Aufträge & Kostenvoranschläge</div>
+        <input type="text" id="orderSearch" placeholder="Suche nach Kennzeichen, Kunde oder Text..." oninput="renderOrders()" />
+        <div id="ordersList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KUNDEN & FAHRZEUGE -->
+    <section id="tab-customers" class="hidden">
+      <div class="card">
+        <div class="card-title">Neuen Kunden anlegen</div>
+        <label>Name / Firma</label>
+        <input type="text" id="custName" placeholder="Max Mustermann" />
+        <div class="grid-2">
+          <div>
+            <label>Telefon / WhatsApp</label>
+            <input type="text" id="custPhone" placeholder="0170 1234567" />
+          </div>
+          <div>
+            <label>E-Mail</label>
+            <input type="email" id="custEmail" placeholder="kunde@beispiel.de" />
+          </div>
+        </div>
+        <label>Adresse</label>
+        <input type="text" id="custAddress" placeholder="Musterstraße 12, 76437 Rastatt" />
+        <button style="margin-top:12px; width:100%;" onclick="addCustomer()">Kunde speichern</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Neues Fahrzeug anlegen</div>
+        <label>Kunde</label>
+        <select id="vehCustomerSelect"></select>
+        <div class="grid-2">
+          <div>
+            <label>Kennzeichen</label>
+            <input type="text" id="vehPlate" placeholder="RA-KF 123" />
+          </div>
+          <div>
+            <label>Marke & Modell</label>
+            <input type="text" id="vehModel" placeholder="Suzuki Vitara 1.6" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>FIN (Fahrgestellnummer)</label>
+            <input type="text" id="vehVin" placeholder="JSA..." />
+          </div>
+          <div>
+            <label>HSN / TSN</label>
+            <input type="text" id="vehHsnTsn" placeholder="1909 / AAB" />
+          </div>
+        </div>
+        <button class="olive" style="margin-top:12px; width:100%;" onclick="addVehicle()">Fahrzeug speichern</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Kunden & Fahrzeughistorie</div>
+        <input type="text" id="customerSearch" placeholder="Kunde, Kennzeichen oder Modell suchen..." oninput="renderCustomersAndVehicles()" />
+        <div id="customersList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AW-LERNLISTE -->
+    <section id="tab-aw" class="hidden">
+      <div class="card">
+        <div class="card-title">Gelernte AW-Richtwerte</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+          Jede Arbeitsposition, die du in einem Auftrag oder Kostenvoranschlag anlegst oder anpasst, wird hier automatisch gemerkt und beim Tippen vorgeschlagen.
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <label>Arbeitsbezeichnung</label>
+            <input type="text" id="awNewLabel" placeholder="z. B. Ölwechsel inkl. Filter" />
+          </div>
+          <div>
+            <label>Standard-AW</label>
+            <input type="number" step="0.5" id="awNewValue" value="8" />
+          </div>
+        </div>
+        <button style="margin-top:10px; width:100%;" onclick="saveManualAw()">AW-Richtwert speichern</button>
+
+        <div id="awCatalogList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WERKSTATT & EINSTELLUNGEN -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <div class="card-title">Werkstattdaten & Logo</div>
+
+        <label>Werkstattname</label>
+        <input type="text" id="setShopName" />
+
+        <label>Anschrift & Kontaktdaten (für Kostenvoranschläge)</label>
+        <textarea id="setShopContact" rows="2"></textarea>
+
+        <div class="grid-2">
+          <div>
+            <label>AW-Schlüssel (AW pro Stunde)</label>
+            <select id="setAwPerHour" onchange="syncAwRateFromHour()">
+              <option value="10">10 AW / Std. (1 AW = 6 Min.)</option>
+              <option value="12">12 AW / Std. (1 AW = 5 Min.)</option>
+            </select>
+          </div>
+          <div>
+            <label>Stundensatz (€ netto)</label>
+            <input type="number" step="1" id="setHourlyRate" oninput="renderAwRateInfo()" />
+          </div>
+        </div>
+        <div id="awRateCalcInfo" style="font-size:12px; color:var(--text-muted); margin-top:6px;"></div>
+
+        <label>Logo aus Galerie wählen (für App-Header & Kostenvoranschlag)</label>
+        <input type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+        <div class="row" style="margin-top:10px;">
+          <button class="small secondary" onclick="clearLogo()">Logo entfernen</button>
+        </div>
+
+        <button style="margin-top:14px; width:100%;" onclick="saveSettings()">Einstellungen speichern</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Datensicherung (JSON-Backup)</div>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+          Sichere deine Kunden, Fahrzeuge, Aufträge und gelernten AW-Werte regelmäßig als Datei.
+        </p>
+        <div class="row">
+          <button class="olive" onclick="exportBackup()">Backup exportieren</button>
+          <label class="small secondary" style="margin:0; padding:10px 12px; border-radius:12px; cursor:pointer;">
+            Backup laden
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastBox" class="toast hidden">
+    <span id="toastText" style="font-size:13px;"></span>
+    <div class="row">
+      <button id="toastUndoBtn" class="small hidden" onclick="undoLastAwChange()">Rückgängig</button>
+      <button class="small secondary" onclick="hideToast()">OK</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav no-print">
+    <button class="nav-btn active" id="nav-orders" onclick="switchTab('orders')">Aufträge</button>
+    <button class="nav-btn" id="nav-customers" onclick="switchTab('customers')">Kunden</button>
+    <button class="nav-btn" id="nav-aw" onclick="switchTab('aw')">AW-Lernliste</button>
+    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">Werkstatt</button>
+  </nav>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const STORAGE_KEY = 'kfz_technik_frank_db_v1';
+    let lastAwSnapshot = null;
+    let toastTimer = null;
+    let draftItems = [];
+
+    const defaultDb = {
+      settings: {
+        shopName: 'Kfz Technik Frank',
+        shopContact: 'Werkstatt · Tel.: · E-Mail:',
+        awPerHour: 10,
+        hourlyRate: 95,
+        logoDataUrl: ''
+      },
+      customers: [],
+      vehicles: [],
+      orders: [],
+      awCatalog: [
+        { label: 'Ölwechsel inkl. Ölfilter', aw: 8 },
+        { label: 'Bremsbeläge vorne wechseln', aw: 12 },
+        { label: 'Räderwechsel komplett', aw: 6 },
+        { label: 'Fehlerspeicher auslesen / Diagnose', aw: 5 }
+      ]
+    };
+
+    let db = loadDb();
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultDb);
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...defaultDb.settings, ...(parsed.settings || {}) },
+          customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+          vehicles: Array.isArray(parsed.vehicles) ? parsed.vehicles : [],
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          awCatalog: Array.isArray(parsed.awCatalog) ? parsed.awCatalog : structuredClone(defaultDb.awCatalog)
+        };
+      } catch (e) {
+        return structuredClone(defaultDb);
+      }
+    }
+
+    function saveDb() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      renderAll();
+    }
+
+    function showToast(msg, canUndo = false) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastUndoBtn').classList.toggle('hidden', !canUndo);
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 6500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBox').classList.add('hidden');
+    }
+
+    function switchTab(tabName) {
+      ['orders', 'customers', 'aw', 'settings'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tabName);
+      });
+    }
+
+    function getAwUnitPrice() {
+      const perHour = Number(db.settings.awPerHour) || 10;
+      const rate = Number(db.settings.hourlyRate) || 95;
+      return rate / perHour;
+    }
+
+    function formatEur(val) {
+      return Number(val || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function onItemTypeChange() {
+      const type = document.getElementById('itemType').value;
+      if (type === 'aw') {
+        document.getElementById('itemQtyLabel').textContent = 'Anzahl AW';
+        document.getElementById('itemPriceLabel').textContent = 'Preis je AW (€ netto)';
+        document.getElementById('itemUnitPrice').value = getAwUnitPrice().toFixed(2);
+        renderAwSuggestions();
+      } else {
+        document.getElementById('itemQtyLabel').textContent = 'Menge';
+        document.getElementById('itemPriceLabel').textContent = 'Einzelpreis (€ netto)';
+        document.getElementById('itemUnitPrice').value = '';
+        document.getElementById('awSuggestions').innerHTML = '';
+      }
+    }
+
+    function renderAwSuggestions() {
+      const type = document.getElementById('itemType').value;
+      const box = document.getElementById('awSuggestions');
+      if (type !== 'aw') {
+        box.innerHTML = '';
+        return;
+      }
+      const query = document.getElementById('itemDesc').value.trim().toLowerCase();
+      const matches = db.awCatalog
+        .filter((item) => !query || item.label.toLowerCase().includes(query))
+        .slice(0, 6);
+
+      box.innerHTML = matches
+        .map(
+          (m) =>
+            `<button type="button" class="chip" onclick="applyAwSuggestion('${escapeHtml(m.label)}', ${m.aw})">${escapeHtml(m.label)} (${m.aw} AW)</button>`
+        )
+        .join('');
+    }
+
+    function applyAwSuggestion(label, aw) {
+      document.getElementById('itemDesc').value = label;
+      document.getElementById('itemQty').value = aw;
+      document.getElementById('itemUnitPrice').value = getAwUnitPrice().toFixed(2);
+    }
+
+    function learnAwValue(label, aw) {
+      const cleanLabel = String(label || '').trim();
+      const numAw = Number(aw);
+      if (!cleanLabel || !Number.isFinite(numAw) || numAw <= 0) return;
+
+      lastAwSnapshot = JSON.parse(JSON.stringify(db.awCatalog));
+      const idx = db.awCatalog.findIndex((x) => x.label.toLowerCase() === cleanLabel.toLowerCase());
+      if (idx >= 0) {
+        const oldAw = db.awCatalog[idx].aw;
+        db.awCatalog[idx].aw = numAw;
+        if (oldAw !== numAw) {
+          showToast(`AW-Richtwert für „${cleanLabel}“ auf ${numAw} AW aktualisiert.`, true);
+        }
+      } else {
+        db.awCatalog.unshift({ label: cleanLabel, aw: numAw });
+        showToast(`Neue AW-Arbeit „${cleanLabel}“ (${numAw} AW) gemerkt.`, true);
+      }
+    }
+
+    function undoLastAwChange() {
+      if (!lastAwSnapshot) return;
+      db.awCatalog = lastAwSnapshot;
+      lastAwSnapshot = null;
+      hideToast();
+      saveDb();
+    }
+
+    function addOrderItem() {
+      const type = document.getElementById('itemType').value;
+      const desc = document.getElementById('itemDesc').value.trim();
+      const qty = Number(document.getElementById('itemQty').value);
+      const unitPrice = Number(document.getElementById('itemUnitPrice').value);
+
+      if (!desc || qty <= 0 || !Number.isFinite(unitPrice)) {
+        alert('Bitte Bezeichnung, Menge/AW und Preis ausfüllen.');
+        return;
+      }
+
+      draftItems.push({
+        id: 'pos_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type,
+        desc,
+        qty,
+        unitPrice
+      });
+
+      if (type === 'aw') {
+        learnAwValue(desc, qty);
+      }
+
+      document.getElementById('itemDesc').value = '';
+      renderDraftItems();
+      saveDb();
+    }
+
+    function removeDraftItem(id) {
+      draftItems = draftItems.filter((x) => x.id !== id);
+      renderDraftItems();
+    }
+
+    function renderDraftItems() {
+      const list = document.getElementById('orderItemsList');
+      let net = 0;
+
+      if (!draftItems.length) {
+        list.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">Noch keine Positionen hinzugefügt.</div>';
+      } else {
+        list.innerHTML = draftItems
+          .map((it) => {
+            const lineTotal = it.qty * it.unitPrice;
+            net += lineTotal;
+            const unitLabel = it.type === 'aw' ? 'AW' : 'Stk.';
+            return `
+              <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <span class="badge ${it.type === 'aw' ? 'olive' : ''}">${it.type === 'aw' ? 'AW' : 'Teile'}</span>
+                  <strong>${escapeHtml(it.desc)}</strong>
+                  <div style="font-size:12px; color:var(--text-muted);">${it.qty} ${unitLabel} × ${formatEur(it.unitPrice)} = <strong>${formatEur(lineTotal)}</strong> netto</div>
+                </div>
+                <button type="button" class="small danger" onclick="removeDraftItem('${it.id}')">Entf.</button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const tax = net * 0.19;
+      const gross = net + tax;
+      document.getElementById('sumNet').textContent = formatEur(net);
+      document.getElementById('sumTax').textContent = formatEur(tax);
+      document.getElementById('sumGross').textContent = formatEur(gross);
+    }
+
+    function saveOrder() {
+      const vehicleId = document.getElementById('orderVehicleSelect').value;
+      if (!vehicleId) {
+        alert('Bitte zuerst einen Kunden und ein Fahrzeug anlegen/auswählen.');
+        return;
+      }
+
+      const existingId = document.getElementById('orderId').value;
+      const orderObj = {
+        id: existingId || 'ord_' + Date.now(),
+        date: existingId
+          ? (db.orders.find((o) => o.id === existingId)?.date || new Date().toISOString().slice(0, 10))
+          : new Date().toISOString().slice(0, 10),
+        vehicleId,
+        status: document.getElementById('orderStatus').value,
+        km: document.getElementById('orderKm').value.trim(),
+        note: document.getElementById('orderNote').value.trim(),
+        items: structuredClone(draftItems)
+      };
+
+      if (existingId) {
+        const idx = db.orders.findIndex((o) => o.id === existingId);
+        if (idx >= 0) db.orders[idx] = orderObj;
+      } else {
+        db.orders.unshift(orderObj);
+      }
+
+      saveDb();
+      resetOrderForm();
+      showToast('Auftrag / Kostenvoranschlag gespeichert.');
+    }
+
+    function editOrder(id) {
+      const ord = db.orders.find((o) => o.id === id);
+      if (!ord) return;
+      document.getElementById('orderId').value = ord.id;
+      document.getElementById('orderVehicleSelect').value = ord.vehicleId;
+      document.getElementById('orderStatus').value = ord.status;
+      document.getElementById('orderKm').value = ord.km || '';
+      document.getElementById('orderNote').value = ord.note || '';
+      draftItems = structuredClone(ord.items || []);
+      document.getElementById('orderFormHeading').textContent = 'Auftrag / KV bearbeiten';
+      renderDraftItems();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteOrder(id) {
+      if (!confirm('Auftrag wirklich löschen?')) return;
+      db.orders = db.orders.filter((o) => o.id !== id);
+      saveDb();
+    }
+
+    function resetOrderForm() {
+      document.getElementById('orderId').value = '';
+      document.getElementById('orderStatus').value = 'Kostenvoranschlag';
+      document.getElementById('orderKm').value = '';
+      document.getElementById('orderNote').value = '';
+      document.getElementById('itemDesc').value = '';
+      document.getElementById('orderFormHeading').textContent = 'Neuer Auftrag / Kostenvoranschlag';
+      draftItems = [];
+      onItemTypeChange();
+      renderDraftItems();
+    }
+
+    function openKvPreview() {
+      const vehId = document.getElementById('orderVehicleSelect').value;
+      const veh = db.vehicles.find((v) => v.id === vehId);
+      const cust = veh ? db.customers.find((c) => c.id === veh.customerId) : null;
+
+      let net = 0;
+      const rows = draftItems
+        .map((it) => {
+          const sum = it.qty * it.unitPrice;
+          net += sum;
+          return `<tr>
+            <td>${escapeHtml(it.desc)}</td>
+            <td>${it.qty} ${it.type === 'aw' ? 'AW' : 'Stk.'}</td>
+            <td>${formatEur(it.unitPrice)}</td>
+            <td>${formatEur(sum)}</td>
+          </tr>`;
+        })
+        .join('');
+
+      const tax = net * 0.19;
+      const gross = net + tax;
+      const logoHtml = db.settings.logoDataUrl
+        ? `<img src="${db.settings.logoDataUrl}" style="max-height:64px; max-width:140px; object-fit:contain;" />`
+        : '';
+
+      document.getElementById('kvPreviewContent').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+          <div>
+            <h2 style="margin:0; font-size:20px;">${escapeHtml(db.settings.shopName)}</h2>
+            <div style="font-size:12px; color:#475569; white-space:pre-line;">${escapeHtml(db.settings.shopContact)}</div>
+          </div>
+          ${logoHtml}
+        </div>
+        <hr style="margin:12px 0; border:0; border-top:1px solid #cbd5e1;" />
+        <div style="font-size:13px;">
+          <strong>Kunde:</strong> ${escapeHtml(cust ? cust.name : '–')} ·
+          <strong>Fahrzeug:</strong> ${escapeHtml(veh ? `${veh.plate} (${veh.model})` : '–')} ·
+          <strong>KM:</strong> ${escapeHtml(document.getElementById('orderKm').value || '–')}
+        </div>
+        <table>
+          <thead>
+            <tr><th>Position</th><th>Menge/AW</th><th>Einzel netto</th><th>Gesamt netto</th></tr>
+          </thead>
+          <tbody>${rows || '<tr><td colspan="4">Keine Positionen</td></tr>'}</tbody>
+        </table>
+        <div style="margin-top:12px; text-align:right; font-size:14px;">
+          <div>Netto: <strong>${formatEur(net)}</strong></div>
+          <div>MwSt. (19 %): <strong>${formatEur(tax)}</strong></div>
+          <div style="font-size:16px; margin-top:4px;">Gesamt brutto: <strong>${formatEur(gross)}</strong></div>
+        </div>
+      `;
+      document.getElementById('kvPreviewCard').classList.remove('hidden');
+    }
+
+    function closeKvPreview() {
+      document.getElementById('kvPreviewCard').classList.add('hidden');
+    }
+
+    function addCustomer() {
+      const name = document.getElementById('custName').value.trim();
+      if (!name) {
+        alert('Bitte Kundennamen eingeben.');
+        return;
+      }
+      db.customers.unshift({
+        id: 'cust_' + Date.now(),
+        name,
+        phone: document.getElementById('custPhone').value.trim(),
+        email: document.getElementById('custEmail').value.trim(),
+        address: document.getElementById('custAddress').value.trim()
+      });
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custEmail').value = '';
+      document.getElementById('custAddress').value = '';
+      saveDb();
+      showToast('Kunde gespeichert.');
+    }
+
+    function addVehicle() {
+      const customerId = document.getElementById('vehCustomerSelect').value;
+      const plate = document.getElementById('vehPlate').value.trim().toUpperCase();
+      const model = document.getElementById('vehModel').value.trim();
+      if (!customerId || !plate || !model) {
+        alert('Bitte Kunde, Kennzeichen und Modell angeben.');
+        return;
+      }
+      db.vehicles.unshift({
+        id: 'veh_' + Date.now(),
+        customerId,
+        plate,
+        model,
+        vin: document.getElementById('vehVin').value.trim().toUpperCase(),
+        hsnTsn: document.getElementById('vehHsnTsn').value.trim().toUpperCase()
+      });
+      document.getElementById('vehPlate').value = '';
+      document.getElementById('vehModel').value = '';
+      document.getElementById('vehVin').value = '';
+      document.getElementById('vehHsnTsn').value = '';
+      saveDb();
+      showToast('Fahrzeug gespeichert.');
+    }
+
+    function saveManualAw() {
+      const label = document.getElementById('awNewLabel').value.trim();
+      const aw = Number(document.getElementById('awNewValue').value);
+      if (!label || aw <= 0) {
+        alert('Bitte Bezeichnung und AW-Wert eingeben.');
+        return;
+      }
+      learnAwValue(label, aw);
+      document.getElementById('awNewLabel').value = '';
+      saveDb();
+    }
+
+    function deleteAwEntry(index) {
+      db.awCatalog.splice(index, 1);
+      saveDb();
+    }
+
+    function syncAwRateFromHour() {
+      renderAwRateInfo();
+    }
+
+    function renderAwRateInfo() {
+      const perHour = Number(document.getElementById('setAwPerHour').value) || 10;
+      const rate = Number(document.getElementById('setHourlyRate').value) || 0;
+      const mins = 60 / perHour;
+      const perAw = rate / perHour;
+      document.getElementById('awRateCalcInfo').textContent =
+        `1 AW = ${mins} Min. · Rechnerischer AW-Preis: ${formatEur(perAw)} netto`;
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        db.settings.logoDataUrl = String(reader.result || '');
+        saveDb();
+        showToast('Logo gespeichert.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearLogo() {
+      db.settings.logoDataUrl = '';
+      saveDb();
+      showToast('Logo entfernt.');
+    }
+
+    function saveSettings() {
+      db.settings.shopName = document.getElementById('setShopName').value.trim() || 'Kfz Technik Frank';
+      db.settings.shopContact = document.getElementById('setShopContact').value.trim();
+      db.settings.awPerHour = Number(document.getElementById('setAwPerHour').value) || 10;
+      db.settings.hourlyRate = Number(document.getElementById('setHourlyRate').value) || 95;
+      saveDb();
+      onItemTypeChange();
+      showToast('Werkstatteinstellungen gespeichert.');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kfz-technik-frank-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result || '{}'));
+          db = {
+            settings: { ...defaultDb.settings, ...(imported.settings || {}) },
+            customers: Array.isArray(imported.customers) ? imported.customers : [],
+            vehicles: Array.isArray(imported.vehicles) ? imported.vehicles : [],
+            orders: Array.isArray(imported.orders) ? imported.orders : [],
+            awCatalog: Array.isArray(imported.awCatalog) ? imported.awCatalog : structuredClone(defaultDb.awCatalog)
+          };
+          saveDb();
+          showToast('Backup erfolgreich wiederhergestellt.');
+        } catch (err) {
+          alert('Ungültige Backup-Datei.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderHeaderAndSettings() {
+      document.getElementById('headerWerkstattName').textContent = db.settings.shopName;
+      document.getElementById('setShopName').value = db.settings.shopName;
+      document.getElementById('setShopContact').value = db.settings.shopContact;
+      document.getElementById('setAwPerHour').value = String(db.settings.awPerHour);
+      document.getElementById('setHourlyRate').value = String(db.settings.hourlyRate);
+      renderAwRateInfo();
+
+      const logoBox = document.getElementById('headerLogoBox');
+      if (db.settings.logoDataUrl) {
+        logoBox.outerHTML = `<img id="headerLogoBox" src="${db.settings.logoDataUrl}" alt="Logo" class="brand-logo" />`;
+      } else {
+        logoBox.outerHTML = `<div id="headerLogoBox" class="brand-placeholder">KF</div>`;
+      }
+    }
+
+    function renderSelects() {
+      const custSel = document.getElementById('vehCustomerSelect');
+      custSel.innerHTML = db.customers.length
+        ? db.customers.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')
+        : '<option value="">-- Zuerst Kunde anlegen --</option>';
+
+      const vehSel = document.getElementById('orderVehicleSelect');
+      vehSel.innerHTML = db.vehicles.length
+        ? db.vehicles
+            .map((v) => {
+              const c = db.customers.find((x) => x.id === v.customerId);
+              return `<option value="${v.id}">${escapeHtml(v.plate)} · ${escapeHtml(v.model)} (${escapeHtml(c ? c.name : 'Ohne Kunde')})</option>`;
+            })
+            .join('')
+        : '<option value="">-- Zuerst Fahrzeug anlegen --</option>';
+    }
+
+    function renderOrders() {
+      const q = (document.getElementById('orderSearch').value || '').trim().toLowerCase();
+      const list = document.getElementById('ordersList');
+
+      const filtered = db.orders.filter((o) => {
+        const veh = db.vehicles.find((v) => v.id === o.vehicleId);
+        const cust = veh ? db.customers.find((c) => c.id === veh.customerId) : null;
+        const hay = `${veh?.plate || ''} ${veh?.model || ''} ${cust?.name || ''} ${o.note || ''} ${o.status || ''}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<div style="font-size:13px; color:var(--text-muted); margin-top:10px;">Keine passenden Aufträge vorhanden.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((o) => {
+          const veh = db.vehicles.find((v) => v.id === o.vehicleId);
+          const cust = veh ? db.customers.find((c) => c.id === veh.customerId) : null;
+          const net = (o.items || []).reduce((acc, it) => acc + it.qty * it.unitPrice, 0);
+          const gross = net * 1.19;
+          return `
+            <div class="list-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <span class="badge">${escapeHtml(o.status)}</span>
+                  <strong style="margin-left:6px;">${escapeHtml(veh ? `${veh.plate} · ${veh.model}` : 'Fahrzeug')}</strong>
+                </div>
+                <strong>${formatEur(gross)}</strong>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                ${escapeHtml(o.date)} · Kunde: ${escapeHtml(cust ? cust.name : '–')} ${o.km ? `· ${escapeHtml(o.km)} km` : ''}
+              </div>
+              ${o.note ? `<div style="font-size:13px; margin-top:6px;">${escapeHtml(o.note)}</div>` : ''}
+              <div class="row" style="margin-top:8px;">
+                <button class="small secondary" onclick="editOrder('${o.id}')">Bearbeiten</button>
+                <button class="small danger" onclick="deleteOrder('${o.id}')">Löschen</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderCustomersAndVehicles() {
+      const q = (document.getElementById('customerSearch').value || '').trim().toLowerCase();
+      const list = document.getElementById('customersList');
+
+      const filtered = db.customers.filter((c) => {
+        const cVehs = db.vehicles.filter((v) => v.customerId === c.id);
+        const vehText = cVehs.map((v) => `${v.plate} ${v.model} ${v.vin}`).join(' ');
+        return !q || `${c.name} ${c.phone} ${c.address} ${vehText}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<div style="font-size:13px; color:var(--text-muted); margin-top:10px;">Noch keine Kunden hinterlegt.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((c) => {
+          const cVehs = db.vehicles.filter((v) => v.customerId === c.id);
+          const vehHtml = cVehs.length
+            ? cVehs
+                .map((v) => {
+                  const vOrders = db.orders.filter((o) => o.vehicleId === v.id);
+                  const histHtml = vOrders.length
+                    ? vOrders
+                        .map((o) => {
+                          const net = (o.items || []).reduce((s, x) => s + x.qty * x.unitPrice, 0);
+                          return `<div style="font-size:12px; color:var(--text-muted); margin-top:3px;">• ${escapeHtml(o.date)} (${escapeHtml(o.status)}): ${escapeHtml(o.note || 'Ohne Text')} – ${formatEur(net * 1.19)}</div>`;
+                        })
+                        .join('')
+                    : '<div style="font-size:12px; color:var(--text-muted);">Keine Aufträge in der Historie.</div>';
+
+                  return `
+                    <div style="background:#0a0f1a; border:1px solid var(--border); border-radius:10px; padding:8px; margin-top:6px;">
+                      <div><strong>${escapeHtml(v.plate)}</strong> – ${escapeHtml(v.model)}</div>
+                      <div style="font-size:11px; color:var(--text-muted);">FIN: ${escapeHtml(v.vin || '–')} · HSN/TSN: ${escapeHtml(v.hsnTsn || '–')}</div>
+                      <div style="margin-top:4px;">${histHtml}</div>
+                    </div>
+                  `;
+                })
+                .join('')
+            : '<div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Kein Fahrzeug zugeordnet.</div>';
+
+          return `
+            <div class="list-item">
+              <div><strong>${escapeHtml(c.name)}</strong></div>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.phone || '')} ${c.email ? `· ${escapeHtml(c.email)}` : ''}</div>
+              ${c.address ? `<div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.address)}</div>` : ''}
+              ${vehHtml}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAwCatalog() {
+      const list = document.getElementById('awCatalogList');
+      if (!db.awCatalog.length) {
+        list.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">Noch keine AW-Einträge gespeichert.</div>';
+        return;
+      }
+      list.innerHTML = db.awCatalog
+        .map(
+          (item, idx) => `
+            <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong>${escapeHtml(item.label)}</strong>
+                <div style="font-size:12px; color:var(--text-muted);">Richtwert: ${item.aw} AW</div>
+              </div>
+              <button class="small danger" onclick="deleteAwEntry(${idx})">Löschen</button>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function renderKpis() {
+      const openCount = db.orders.filter((o) => o.status !== 'Fertig').length;
+      document.getElementById('kpiOpenOrders').textContent = String(openCount);
+      document.getElementById('kpiVehicles').textContent = String(db.vehicles.length);
+      document.getElementById('kpiAwCount').textContent = String(db.awCatalog.length);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderHeaderAndSettings();
+      renderSelects();
+      renderKpis();
+      renderOrders();
+      renderCustomersAndVehicles();
+      renderAwCatalog();
+    }
+
+    onItemTypeChange();
+    renderDraftItems();
+    renderAll();
+  </script>
+</body>
+</html>
